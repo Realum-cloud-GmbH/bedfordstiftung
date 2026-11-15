@@ -1,0 +1,741 @@
+/* Bedford Stiftung — Website-Stylesheet
+   Alle Werte aus Bedford_Designsystem/02_Farben_und_Schriften/tokens.json */
+
+/* ---------- Schriften (selbst gehostet, keine Verbindung zu Google) ---------- */
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("fonts/libre-franklin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/source-sans-3.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/source-serif-4-italic.woff2") format("woff2");
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  color-scheme: light dark;
+
+  --surface-page: #FFFFFF;
+  --surface-card: #E6E6E6;
+  --surface-inverse: #404040;
+  --text-primary: #404040;
+  --text-secondary: #737373;
+  --text-on-inverse: #FFFFFF;
+  --accent: #FF9900;
+  --border-subtle: #D9D9D9;
+
+  --font-display: "Libre Franklin", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+
+  --content-width: 1120px;
+  --text-width: 680px;
+}
+
+/* Dunkles Design: folgt dem Gerät, außer der Besucher hat per Knopf gewählt (data-theme) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface-page: #1C1C1C;
+    --surface-card: #2E2E2E;
+    --surface-inverse: #000000;
+    --text-primary: #F2F2F2;
+    --text-secondary: #B5B5B5;
+    --border-subtle: #3D3D3D;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-page: #1C1C1C;
+  --surface-card: #2E2E2E;
+  --surface-inverse: #000000;
+  --text-primary: #F2F2F2;
+  --text-secondary: #B5B5B5;
+  --border-subtle: #3D3D3D;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+/* ---------- Grundlagen ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin: 0;
+}
+h1 { font-size: 32px; line-height: 40px; font-weight: 700; }
+h2 { font-size: 24px; line-height: 32px; font-weight: 700; }
+h3 { font-size: 18px; line-height: 26px; font-weight: 600; }
+
+p { margin: 0; }
+p + p { margin-top: var(--space-3); }
+
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+img { display: block; max-width: 100%; }
+
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+@media (min-width: 768px) {
+  .container { padding: 0 var(--space-5); }
+}
+
+.eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 28px;
+  max-width: var(--text-width);
+}
+
+.muted { color: var(--text-secondary); }
+.small { font-size: 14px; line-height: 20px; }
+
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -64px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+  border-radius: var(--radius-sm);
+  z-index: 10;
+}
+.skip-link:focus { top: var(--space-2); }
+
+/* ---------- Kopfzeile ---------- */
+/* Mitlaufende Kopfzeile — auf dem Handy Logo + Knopf oben, Menü darunter */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface-page);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+@media (min-width: 768px) {
+  .site-header .container {
+    gap: var(--space-3) var(--space-5);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+}
+
+/* Logo-Schutzraum: mind. Höhe des „B" auf allen Seiten — per Padding gesichert */
+.logo-link {
+  display: block;
+  padding: var(--space-2) 0;
+  margin: calc(var(--space-2) * -1) 0;
+}
+.logo-link img { width: 120px; height: auto; }
+@media (min-width: 768px) {
+  .logo-link img { width: 144px; }
+}
+/* Logo passend zum Design: hell = anthrazit-orange, dunkel = weiß */
+.logo-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-light { display: none; }
+  :root:not([data-theme="light"]) .logo-dark { display: block; }
+}
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: block; }
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav a {
+  display: inline-block;
+  padding: var(--space-2) 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+@media (min-width: 768px) {
+  .site-nav ul { gap: var(--space-1) var(--space-4); }
+  .site-nav a { font-size: 16px; }
+}
+.site-nav a:hover { border-bottom-color: var(--border-subtle); }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+
+/* Hell/Dunkel-Knopf: Handy rechts neben dem Logo (Menü in zweiter Zeile), Desktop rechts neben dem Menü */
+.theme-toggle {
+  order: 2;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .icon-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+.site-nav { order: 3; flex-basis: 100%; }
+@media (min-width: 768px) {
+  .site-nav { order: 2; flex-basis: auto; margin-left: auto; }
+  .theme-toggle { order: 3; margin-left: 0; }
+}
+
+/* ---------- Abschnitte ---------- */
+main { display: block; }
+
+.section { padding: var(--space-6) 0; }
+@media (min-width: 768px) {
+  .section { padding: var(--space-7) 0; }
+}
+.section + .section { border-top: 1px solid var(--border-subtle); }
+
+/* Onepager: Hauptabschnitte mit Sprungmarke, Unterabschnitte schließen ohne Linie an */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+/* Sprungziel bleibt unter der mitlaufenden Kopfzeile sichtbar */
+.anchor { scroll-margin-top: 88px; padding-bottom: 0; }
+@media (min-width: 768px) {
+  .anchor { scroll-margin-top: 56px; }
+}
+.section + .section-cont { border-top: 0; padding-top: var(--space-6); }
+.section-title { font-size: 32px; line-height: 40px; margin-top: var(--space-2); }
+@media (min-width: 768px) {
+  .section-title { font-size: 40px; line-height: 48px; }
+}
+.subhead { font-size: 24px; line-height: 32px; }
+
+.section-head { margin-bottom: var(--space-5); max-width: var(--text-width); }
+.section-head p { margin-top: var(--space-2); }
+
+.page-intro { padding: var(--space-6) 0 var(--space-5); }
+.page-intro h1 { margin-top: var(--space-2); }
+.page-intro .lead { margin-top: var(--space-3); }
+
+/* ---------- Hero (Startseite) ---------- */
+.hero { padding: var(--space-6) 0; }
+@media (min-width: 768px) {
+  .hero { padding: var(--space-7) 0; }
+}
+/* Dunkle Hero-Fläche wie der Förder-Kasten: orange Überschrift, weißer Text */
+.hero-panel {
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-4);
+}
+.hero-panel h1 { color: var(--accent); }
+
+/* Lava-Fläche: Ecken runden sich träge und unterschiedlich, die Fläche „atmet“ leicht.
+   Der Text bleibt ruhig (nur Hintergrundform bewegt sich, kein Verschieben des Inhalts). */
+@keyframes lava-panel {
+  0%   { border-radius: 24px 56px 32px 72px / 40px 28px 64px 36px; transform: scale(1); }
+  25%  { border-radius: 64px 24px 72px 32px / 28px 60px 36px 56px; transform: scale(1.008, 0.994); }
+  50%  { border-radius: 36px 72px 24px 48px / 64px 36px 28px 72px; transform: scale(0.996, 1.01); }
+  75%  { border-radius: 72px 36px 56px 24px / 36px 72px 48px 28px; transform: scale(1.006, 0.996); }
+  100% { border-radius: 24px 56px 32px 72px / 40px 28px 64px 36px; transform: scale(1); }
+}
+.hero-panel {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface-inverse);
+  border-radius: var(--radius-lg);
+  animation: lava-panel 12s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-panel::before { animation: none; }
+}
+.hero-panel .hero-note { color: #B5B5B5; /* text-secondary (dunkel) — lesbar auf surface-inverse */ }
+@media (min-width: 768px) {
+  .hero-panel { padding: var(--space-7) var(--space-6); }
+}
+.hero h1 {
+  font-size: 32px;
+  line-height: 40px;
+}
+@media (min-width: 768px) {
+  .hero h1 { font-size: 40px; line-height: 48px; }
+}
+.hero-statement {
+  margin-top: var(--space-4);
+  max-width: 760px;
+  font-size: 20px;
+  line-height: 30px;
+}
+@media (min-width: 768px) {
+  .hero-statement { font-size: 24px; line-height: 36px; }
+}
+.hero-note { margin-top: var(--space-4); }
+
+/* ---------- Icon-Kreis ---------- */
+.icon-circle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  /* Lava-Tropfen statt Kreis: weiche, unregelmäßige Form + Verlauf wie die Lava-Lampe */
+  border-radius: 58% 42% 55% 45% / 46% 56% 44% 54%;
+  background: radial-gradient(circle at 30% 26%, oklch(0.95 0.06 80) 0%, oklch(0.86 0.13 72) 18%, #FF9900 50%, oklch(0.6 0.17 50) 88%, oklch(0.48 0.15 42) 100%);
+  box-shadow: 0 0 16px oklch(0.77 0.17 65 / 0.35);
+}
+.icon-circle img { width: 36px; height: 36px; } /* 30 % größer als ursprünglich 28 px */
+
+/* Wabern: Förderbereiche dauerhaft, Karten-Icons nur beim Überfahren */
+@keyframes lava-wobble {
+  0%   { border-radius: 64% 36% 58% 42% / 42% 62% 38% 58%; transform: rotate(0deg) scale(1); }
+  20%  { border-radius: 38% 62% 34% 66% / 66% 36% 64% 34%; transform: rotate(8deg) scale(1.12, 0.9); }
+  40%  { border-radius: 56% 44% 70% 30% / 34% 68% 32% 66%; transform: rotate(-4deg) scale(0.9, 1.12); }
+  60%  { border-radius: 30% 70% 46% 54% / 60% 40% 70% 30%; transform: rotate(-9deg) scale(1.08, 0.94); }
+  80%  { border-radius: 68% 32% 40% 60% / 38% 64% 36% 62%; transform: rotate(5deg) scale(0.94, 1.08); }
+  100% { border-radius: 64% 36% 58% 42% / 42% 62% 38% 58%; transform: rotate(0deg) scale(1); }
+}
+.tile .icon-circle { animation: lava-wobble 6s ease-in-out infinite; }
+.tile:nth-child(2) .icon-circle { animation-duration: 7s; animation-delay: -2s; }
+.tile:nth-child(3) .icon-circle { animation-duration: 6.5s; animation-delay: -4s; }
+.tile:nth-child(4) .icon-circle { animation-duration: 7.5s; animation-delay: -1s; }
+/* Karten-Icons wabern ebenfalls dauerhaft — eigene Takte, damit sie nicht synchron laufen */
+.card .icon-circle { animation: lava-wobble 5s ease-in-out infinite; }
+.card:nth-child(4n+2) .icon-circle { animation-duration: 6s; animation-delay: -1.5s; }
+.card:nth-child(4n+3) .icon-circle { animation-duration: 5.5s; animation-delay: -3s; }
+.card:nth-child(4n) .icon-circle { animation-duration: 6.5s; animation-delay: -4.5s; }
+/* Icon selbst bleibt gerade, nur der Tropfen bewegt sich */
+.tile .icon-circle img, .card .icon-circle img { animation: inherit; animation-name: lava-counter; }
+@keyframes lava-counter {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(9deg); }
+  80% { transform: rotate(-5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-circle, .icon-circle img { animation: none !important; }
+}
+.icon-circle.sm { width: 48px; height: 48px; }
+.icon-circle.sm img { width: 29px; height: 29px; } /* 30 % größer als ursprünglich 22 px */
+
+/* ---------- Kacheln: Förderbereiche ---------- */
+.tiles {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 600px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) {
+  .tiles { grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+}
+.tile {
+  background: var(--surface-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+.tile h3 { margin-top: var(--space-3); }
+.tile p { margin-top: var(--space-2); }
+
+/* ---------- Button ---------- */
+.button {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  min-height: 48px;
+  line-height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #404040; /* text-primary (hell) — Kontrast auf Orange in beiden Modi */
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { text-decoration: underline; }
+
+/* ---------- Zitat ---------- */
+.quote {
+  margin: 0;
+  max-width: var(--text-width);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--border-subtle);
+}
+.quote p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+/* ---------- Nummerierte Karten (Förderrichtlinien) ---------- */
+.cards {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 700px) {
+  .cards { grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+}
+@media (min-width: 1000px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.card-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--accent);
+}
+.card h3 { margin-top: var(--space-3); }
+.card p { margin-top: var(--space-2); }
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--text-secondary);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+/* ---------- Förder-Kasten (dunkel) ---------- */
+.stat {
+  margin-top: var(--space-5);
+  padding: var(--space-5) var(--space-4);
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+  border-radius: var(--radius-lg);
+}
+@media (min-width: 768px) {
+  .stat { padding: var(--space-5); }
+}
+.stat-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+@media (min-width: 768px) {
+  .stat-head .icon-circle { width: 80px; height: 80px; }
+  .stat-head .icon-circle img { width: 36px; height: 36px; }
+}
+/* Mini-Lava-Lampe statt Icon-Kreis (animiert durch assets/lava.js) */
+.lava-mini {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  margin: calc(var(--space-3) * -1) 0; /* Tropfen-Spielraum ragt in den Innenabstand */
+  overflow: visible;
+  filter: drop-shadow(0 0 16px oklch(0.77 0.17 65 / 0.4));
+}
+@media (min-width: 768px) {
+  .lava-mini { width: 128px; height: 128px; }
+}
+
+.stat-title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--accent);
+}
+@media (min-width: 768px) {
+  .stat-title { font-size: 32px; line-height: 40px; }
+}
+.stat-text {
+  margin-top: var(--space-3);
+  font-size: 18px;
+  line-height: 28px;
+}
+@media (min-width: 768px) {
+  .stat-text { font-size: 20px; line-height: 32px; }
+}
+.stat-note {
+  margin-top: var(--space-3);
+  color: #B5B5B5; /* text-secondary (dunkel) — lesbar auf surface-inverse */
+}
+
+.stand { margin-top: var(--space-5); }
+
+/* ---------- Fließtext-Seiten ---------- */
+.prose { max-width: var(--text-width); }
+.prose h2 { margin-top: var(--space-5); margin-bottom: var(--space-2); font-size: 18px; line-height: 26px; }
+.prose h2:first-child { margin-top: 0; }
+
+/* ---------- Projektliste ---------- */
+.project-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+}
+@media (min-width: 768px) {
+  .project-list { columns: 2; column-gap: var(--space-6); border-top: 0; }
+}
+.project-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  break-inside: avoid;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+/* Vorschaubild je Projekt: quadratisch, abgerundet (radius-md) */
+.project-thumb {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+}
+@media (min-width: 768px) {
+  .project-thumb { width: 72px; height: 72px; }
+}
+@media (min-width: 768px) {
+  .project-list li:first-child { border-top: 1px solid var(--border-subtle); }
+}
+/* Projektnummer wie in der Projektübersicht — Nummerierungen in Orange */
+.project-number {
+  flex: none;
+  width: 28px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--accent);
+}
+.project-name { display: block; font-weight: 600; }
+
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+  margin: var(--space-5) 0 0;
+}
+@media (min-width: 700px) {
+  .facts { grid-template-columns: repeat(3, 1fr); }
+}
+/* Eckdaten-Kacheln dunkel, passend zu den Hervorhebungsflächen */
+.facts div {
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+.facts dt { font-size: 14px; line-height: 20px; color: #B5B5B5; /* text-secondary (dunkel) */ }
+.facts dd { margin: var(--space-1) 0 0; font-weight: 600; }
+
+.notice {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-card);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--accent);
+}
+
+/* ---------- Fußzeile ---------- */
+.site-footer {
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+  padding: var(--space-6) 0;
+  margin-top: var(--space-6);
+}
+.site-footer .container {
+  display: grid;
+  gap: var(--space-5);
+}
+@media (min-width: 768px) {
+  .site-footer .container { grid-template-columns: auto 1fr auto; align-items: start; }
+}
+.site-footer .logo-footer { width: 144px; height: auto; }
+.site-footer address { font-style: normal; font-size: 14px; line-height: 20px; }
+.site-footer ul { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; }
+.site-footer li + li { margin-top: var(--space-2); }
+.site-footer a { color: var(--text-on-inverse); }
+
+/* ---------- Lava-Flächen für weitere Kästen ----------
+   Hintergrund liegt auf ::before und wabert dort — Inhalt und Text bleiben ruhig.
+   Dauerhaft: Förderbereich-Kacheln, „Nachhaltig fördern“, Eckdaten. Karten: nur beim Überfahren. */
+@keyframes lava-panel-sm {
+  0%   { border-radius: 12px 28px 16px 36px / 20px 14px 32px 18px; transform: scale(1); }
+  25%  { border-radius: 32px 12px 36px 16px / 14px 30px 18px 28px; transform: scale(1.01, 0.992); }
+  50%  { border-radius: 18px 36px 12px 24px / 32px 18px 14px 36px; transform: scale(0.994, 1.012); }
+  75%  { border-radius: 36px 18px 28px 12px / 18px 36px 24px 14px; transform: scale(1.008, 0.995); }
+  100% { border-radius: 12px 28px 16px 36px / 20px 14px 32px 18px; transform: scale(1); }
+}
+.tile, .card, .stat, .facts div {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+.tile::before, .card::before, .stat::before, .facts div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-md);
+}
+.tile::before, .card::before { background: var(--surface-card); }
+.stat::before, .facts div::before { background: var(--surface-inverse); }
+.stat::before { border-radius: var(--radius-lg); animation: lava-panel 13s ease-in-out infinite -4s; }
+
+.tile::before { animation: lava-panel-sm 9s ease-in-out infinite; }
+.tile:nth-child(2)::before { animation-duration: 11s; animation-delay: -3s; }
+.tile:nth-child(3)::before { animation-duration: 10s; animation-delay: -6s; }
+.tile:nth-child(4)::before { animation-duration: 12s; animation-delay: -2s; }
+
+.facts div::before { animation: lava-panel-sm 10s ease-in-out infinite; }
+.facts div:nth-child(2)::before { animation-duration: 11.5s; animation-delay: -4s; }
+.facts div:nth-child(3)::before { animation-duration: 9.5s; animation-delay: -7s; }
+
+.card::before { animation: lava-panel-sm 6s ease-in-out infinite paused; }
+.card:nth-child(3n+2)::before { animation-delay: -2s; }
+.card:nth-child(3n)::before { animation-delay: -4s; }
+.card:hover::before { animation-play-state: running; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile::before, .card::before, .stat::before, .facts div::before { animation: none; }
+}
+
+/* Download-Hinweis unter der Projektliste */
+.download-note { margin-top: var(--space-5); }
+.download-note a { font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
+/* ---------- Druckversion (Vorschau + Download) ---------- */
+.print-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+.button-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  font-size: 16px;
+}
+.button-secondary:hover { border-color: var(--accent); text-decoration: none; }
+/* Grauer „Leuchttisch“, auf dem die beiden A4-Bögen liegen */
+.print-preview {
+  background: var(--surface-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-2);
+}
+@media (min-width: 768px) {
+  .print-preview { padding: var(--space-5); }
+}
+.print-preview iframe {
+  display: block;
+  width: 100%;
+  height: 2300px; /* wird per Skript an den Inhalt angepasst */
+  border: 0;
+  background: transparent;
+}
+
+/* Listen und Abstände in Textseiten (z. B. Datenschutz) */
+.prose ul { margin: var(--space-2) 0 var(--space-3); padding-left: var(--space-4); }
+.prose ul + p, .prose .notice + h2 { margin-top: var(--space-3); }
+.prose .notice + h2 { margin-top: var(--space-5); }

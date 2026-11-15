@@ -1,0 +1,4 @@
+# Nicht mit veröffentlichen
+.DS_Store
+.claude
+druck/build.py

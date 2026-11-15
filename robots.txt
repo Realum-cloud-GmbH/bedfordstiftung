@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /druck/
+
+Sitemap: https://bedfordstiftung.de/sitemap.xml

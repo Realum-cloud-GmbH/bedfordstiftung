@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedford Stiftung</title>
+  <meta name="description" content="Die Bedford Stiftung hilft Kindern und Jugendlichen beim Start ins Leben — und Menschen, die durch Alter, Krankheit oder Not auf Hilfe angewiesen sind, zu einem würdevollen Leben.">
+  <link rel="icon" href="/assets/logo/bedford-stiftung-logo-schwarz.svg" type="image/svg+xml">
+  <link rel="prefetch" href="/info/">
+  <style>
+    /* Einstiegsseite: Lava-Lampe (aus LavaLampe/LavaBlob.tsx), Klick führt zur Website */
+    html, body { height: 100%; margin: 0; }
+    body { background: #241a12; }
+    .entry {
+      position: relative;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      justify-items: center;
+      align-items: center;
+      box-sizing: border-box;
+      padding-bottom: max(32px, 6vh);
+      width: 100%;
+      height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 45%, oklch(0.27 0.055 60) 0%, oklch(0.21 0.04 55) 45%, oklch(0.16 0.028 50) 100%);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .entry:focus-visible { outline: 2px solid #FF9900; outline-offset: -6px; }
+    /* Lampe füllt den Platz über dem Logo — Tropfen bleiben innerhalb der viewBox */
+    .lava {
+      width: min(90vw, calc(100dvh - 160px - 6vh));
+      height: min(90vw, calc(100dvh - 160px - 6vh));
+      overflow: visible;
+      filter: drop-shadow(0 0 48px oklch(0.77 0.17 65 / 0.35));
+    }
+    /* Weißes Logo unten mittig, eigene Zeile unter der Lampe */
+    .entry-logo {
+      display: block;
+      width: clamp(120px, 18vh, 200px);
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <a class="entry" href="/info/" aria-label="Bedford Stiftung — zur Website">
+    <svg class="lava" viewBox="-300 -300 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <radialGradient id="lava-grad" cx="38%" cy="32%" r="75%" fx="30%" fy="24%">
+          <!-- Basisfarbe #FF9900 ≈ oklch(0.77 0.17 65) -->
+          <stop offset="0%" stop-color="oklch(0.95 0.06 80)" />
+          <stop offset="22%" stop-color="oklch(0.86 0.13 72)" />
+          <stop offset="55%" stop-color="#ff9900" />
+          <stop offset="85%" stop-color="oklch(0.6 0.17 50)" />
+          <stop offset="100%" stop-color="oklch(0.48 0.15 42)" />
+        </radialGradient>
+        <filter id="lava-goo" filterUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo" />
+        </filter>
+      </defs>
+      <g class="lava-float">
+        <g filter="url(#lava-goo)" fill="url(#lava-grad)">
+          <g class="lava-body">
+            <path class="lava-path" />
+          </g>
+          <circle class="lava-drop" cx="0" cy="0" r="0" />
+          <circle class="lava-drop" cx="0" cy="0" r="0" />
+          <circle class="lava-drop" cx="0" cy="0" r="0" />
+        </g>
+      </g>
+    </svg>
+    <img class="entry-logo" src="/assets/logo/bedford-stiftung-logo-weiss.svg" alt="" width="200" height="74">
+  </a>
+  <script src="/assets/lava.js?v=3"></script>
+</body>
+</html>

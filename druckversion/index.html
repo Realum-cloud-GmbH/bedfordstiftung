@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Druckversion — Bedford Stiftung</title>
+  <meta name="description" content="Die Bedford Stiftung auf einen Blick: Stiftungszweck, Förderbereiche, Förderrichtlinien und Projekte auf zwei Seiten — zum Ansehen, Herunterladen und Drucken.">
+  <link rel="preload" href="/assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/styles.css?v=20">
+  <link rel="icon" href="/assets/logo/bedford-stiftung-logo-schwarz.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo-link" href="/">
+        <img class="logo-light" src="/assets/logo/bedford-stiftung-logo-neu.svg" alt="Bedford Stiftung — zur Startseite" width="144" height="53">
+        <img class="logo-dark" src="/assets/logo/bedford-stiftung-logo-weiss.svg" alt="Bedford Stiftung — zur Startseite" width="144" height="53">
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul>
+          <li><a href="/info/#foerderrichtlinien">Förderrichtlinien</a></li>
+          <li><a href="/info/#ueber-uns">Über uns</a></li>
+          <li><a href="/druckversion/" aria-current="page">Druckversion</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Design umschalten">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <div class="container">
+      <div class="page-intro">
+        <p class="eyebrow">Druckversion</p>
+        <h1>Die Bedford Stiftung auf einen Blick</h1>
+        <p class="lead">Stiftungszweck, Förderbereiche, Förderrichtlinien und Projekte auf zwei Seiten. Hier können Sie das Dokument ansehen und anschließend herunterladen oder drucken.</p>
+      </div>
+
+      <div class="print-actions">
+        <a class="button" href="/downloads/Bedford-Stiftung-auf-einen-Blick.pdf" download>PDF herunterladen</a>
+        <button class="button button-secondary js-print" type="button">Drucken</button>
+        <span class="muted small">2 Seiten A4 · ca. 400 KB</span>
+      </div>
+
+      <div class="print-preview">
+        <iframe id="vorschau" src="/druck/stiftungsprofil.html?vorschau" title="Vorschau: Die Bedford Stiftung auf einen Blick (2 Seiten)" loading="eager"></iframe>
+      </div>
+
+      <div class="print-actions">
+        <a class="button" href="/downloads/Bedford-Stiftung-auf-einen-Blick.pdf" download>PDF herunterladen</a>
+        <button class="button button-secondary js-print" type="button">Drucken</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img class="logo-footer" src="/assets/logo/bedford-stiftung-logo-weiss.svg" alt="Bedford Stiftung" width="144" height="53">
+      <address>
+        Bedford Stiftung<br>
+        Heger Tor Wall 26<br>
+        49078 Osnabrück
+      </address>
+      <ul>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href="/druckversion/">Druckversion (2 Seiten)</a></li>
+        <li><a href="/version-1/">Version 1.0</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script>
+    // Vorschau-Höhe an den Inhalt anpassen; „Drucken“ druckt das Dokument im Rahmen (2 Seiten A4)
+    (() => {
+      const frame = document.getElementById("vorschau");
+      const resize = () => {
+        try {
+          // Höhe des (ggf. verkleinerten) Inhalts — getBoundingClientRect berücksichtigt die Skalierung
+          frame.style.height = Math.ceil(frame.contentDocument.body.getBoundingClientRect().height) + "px";
+        } catch (e) {}
+      };
+      const setup = () => {
+        resize();
+        frame.contentDocument.fonts?.ready.then(resize);
+        frame.contentWindow.addEventListener("resize", () => setTimeout(resize, 50));
+      };
+      frame.addEventListener("load", setup);
+      // Falls der Rahmen schon geladen war, bevor dieses Skript lief (z. B. aus dem Cache)
+      if (frame.contentDocument?.readyState === "complete" && frame.contentDocument.querySelector(".page")) setup();
+      addEventListener("resize", () => setTimeout(resize, 100));
+      document.querySelectorAll(".js-print").forEach((b) =>
+        b.addEventListener("click", () => frame.contentWindow.print())
+      );
+    })();
+  </script>
+  <script src="/assets/theme.js?v=1"></script>
+</body>
+</html>

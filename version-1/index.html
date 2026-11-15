@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedford Stiftung — Version 1.0</title>
+  <meta name="description" content="Archiv: die erste Fassung der Info-Seite der Bedford Stiftung (Version 1.0).">
+  <!-- Archivseite: nicht in Suchmaschinen aufnehmen, damit sie nicht mit der aktuellen Seite konkurriert -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/logo/bedford-stiftung-logo-schwarz.svg" type="image/svg+xml">
+  <style>
+    /* Nachbau der ersten Fassung (bedfordstiftung.de/info) — Maße und Farben wie im Original */
+    @font-face {
+      font-family: "JetBrains Mono";
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("/assets/fonts/jetbrains-mono.woff2") format("woff2");
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #fff;
+      color: rgb(17, 24, 39);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      line-height: 24px;
+    }
+    .wrap { max-width: 768px; margin: 0 auto; padding: 0 24px; }
+    header.wrap { display: flex; align-items: center; padding-top: 40px; padding-bottom: 24px; }
+    header a { display: block; transition: opacity .15s; }
+    header a:hover { opacity: .7; }
+    header img { display: block; height: 40px; width: auto; }
+    hr { max-width: 768px; margin: 0 auto; border: 0; border-top: 1px solid rgb(229, 231, 235); }
+    main.wrap { padding-top: 48px; padding-bottom: 48px; }
+    h1 { margin: 0 0 32px; font-size: 24px; line-height: 1.25; font-weight: 700; }
+    @media (min-width: 768px) { h1 { font-size: 30px; line-height: 36px; } }
+    .content { font-size: 15px; line-height: 1.8; color: rgb(55, 65, 81); }
+    .content > * + * { margin-top: 24px; }
+    .content p { margin-bottom: 0; }
+    h2 { margin: 24px 0 0; padding-top: 16px; font-size: 18px; line-height: 28px; font-weight: 700; color: rgb(17, 24, 39); }
+    ul { margin: 24px 0 0; padding: 0; list-style: none; }
+    li + li { margin-top: 6px; }
+    footer.wrap { padding-bottom: 48px; }
+    footer nav { display: flex; gap: 24px; margin-top: 25px; font-size: 14px; line-height: 20px; }
+    footer a { color: rgb(107, 114, 128); text-decoration: none; transition: color .15s; }
+    footer a:hover { color: rgb(17, 24, 39); }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a href="/"><img src="/assets/logo/bedford-stiftung-logo-schwarz.svg" alt="Bedford Stiftung Logo" width="108" height="40"></a>
+  </header>
+  <hr>
+  <main class="wrap">
+    <h1>Über die Bedford Stiftung</h1>
+    <div class="content">
+      <p>Die Bedford Stiftung wurde 2021 als gemeinnützige Treuhandstiftung mit Sitz in Osnabrück gegründet. Stifter sind die beiden Gesellschafter der Wurst- und Schinkenmanufaktur Bedford, Geschwister Gabriele und Bernhard Mutsaers.</p>
+      <p>Die Verwaltung erfolgt treuhänderisch durch die Realum.cloud GmbH, vertreten durch Geschäftsführer Bernhard Mutsaers. Der Sitz der Stiftung ist am Heger Tor Wall 26, 49078 Osnabrück.</p>
+      <p>Die Stiftung unterstützt Kinder und Jugendliche in besonders schwierigen Lebenslagen sowie ältere Menschen, die unter Einsamkeit oder Bedürftigkeit leiden. Ziel ist es, diesen Menschen durch Bildung, Fürsorge und konkrete Hilfe ein würdevolles Leben zu ermöglichen.</p>
+      <h2>Bisher geförderte Projekte</h2>
+      <ul>
+        <li>• Projekt Tadschikistan – terre des hommes</li>
+        <li>• Westfälische Friedenshilfe für Kinder – terre des hommes</li>
+        <li>• Projekte in Peru und auf den Philippinen – HelpAge</li>
+        <li>• Kinder schreiben Kinderbücher – lega-s Osnabrück</li>
+        <li>• Wärmestuben Osnabrück – Bistum Osnabrück</li>
+        <li>• fair equity gGmbH - Osnabrück</li>
+        <li>• Seniorentreff Museumsstübchen – Heimatverein Dissen</li>
+        <li>• Generationennetzwerk &amp; Familienlotsen – Stiftung Dissen</li>
+        <li>• Broschüre - Alzheimer Gesellschaft Osnabrück</li>
+        <li>• Renovierung Baobab School - Ghana</li>
+        <li>• Stärkung älterer Landwirte - Ideas Ghana</li>
+        <li>• Kinderschutz Gemeinde Luis Cabral - Mosambik</li>
+        <li>• Bildung für Flüchtlingskinder - Johannesburg</li>
+      </ul>
+    </div>
+  </main>
+  <footer class="wrap">
+    <nav>
+      <a href="/">← Zurück</a>
+      <a href="/impressum/">Impressum</a>
+    </nav>
+  </footer>
+</body>
+</html>
