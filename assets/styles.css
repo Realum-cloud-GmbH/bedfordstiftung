@@ -852,6 +852,8 @@ html:not(.js) .site-header--overlay .site-nav a { color: #FFFFFF; }
   line-height: 1.2;
   text-wrap: balance;
 }
+/* „Bedford Stiftung“ im Leitsatz in Orange (großer, fetter Text: Kontrast ≥ 3:1 auch auf hellen Bildstellen) */
+.home-hero-brand { color: var(--accent); }
 
 /* 2. Vision: groß gesetzt */
 .home-vision { padding: var(--space-7) 0; }
