@@ -19,11 +19,11 @@
     .entry {
       position: relative;
       display: grid;
-      grid-template-rows: 1fr auto;
+      grid-template-rows: auto 1fr;
       justify-items: center;
       align-items: center;
       box-sizing: border-box;
-      padding-bottom: max(32px, 6vh);
+      padding-top: max(32px, 6vh);
       width: 100%;
       height: 100vh;
       min-height: 100dvh;
@@ -33,14 +33,14 @@
       -webkit-tap-highlight-color: transparent;
     }
     .entry:focus-visible { outline: 2px solid #FF9900; outline-offset: -6px; }
-    /* Lampe füllt den Platz über dem Logo — Tropfen bleiben innerhalb der viewBox */
+    /* Lampe füllt den Platz unter dem Logo — Tropfen bleiben innerhalb der viewBox */
     .lava {
       width: min(90vw, calc(100dvh - 160px - 6vh));
       height: min(90vw, calc(100dvh - 160px - 6vh));
       overflow: visible;
       filter: drop-shadow(0 0 48px oklch(0.77 0.17 65 / 0.35));
     }
-    /* Weißes Logo unten mittig, eigene Zeile unter der Lampe */
+    /* Weißes Logo oben mittig, eigene Zeile über der Lampe */
     .entry-logo {
       display: block;
       width: clamp(120px, 18vh, 200px);
@@ -50,6 +50,7 @@
 </head>
 <body>
   <a class="entry" href="/info/" aria-label="Bedford Stiftung — zur Website">
+    <img class="entry-logo" src="/assets/logo/bedford-stiftung-logo-weiss.svg" alt="" width="200" height="74">
     <svg class="lava" viewBox="-300 -300 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <defs>
         <radialGradient id="lava-grad" cx="38%" cy="32%" r="75%" fx="30%" fy="24%">
@@ -76,7 +77,6 @@
         </g>
       </g>
     </svg>
-    <img class="entry-logo" src="/assets/logo/bedford-stiftung-logo-weiss.svg" alt="" width="200" height="74">
   </a>
   <script src="/assets/lava.js?v=3"></script>
 </body>
