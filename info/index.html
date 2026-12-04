@@ -11,7 +11,7 @@
     document.documentElement.classList.add("js");
     try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}
   </script>
-  <link rel="stylesheet" href="/assets/styles.css?v=27">
+  <link rel="stylesheet" href="/assets/styles.css?v=28">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
@@ -72,6 +72,32 @@
     <!-- 3. DER FAKT -->
     <section class="home-fact" aria-label="Warum Bildung zählt">
       <div class="container">
+        <!-- Kleine Lava-Lampe als Schmuck (animiert durch assets/lava.js) -->
+        <svg class="lava lava-fact" viewBox="-260 -260 520 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="fact-lava-grad" cx="38%" cy="32%" r="75%" fx="30%" fy="24%">
+              <stop offset="0%" stop-color="oklch(0.95 0.06 80)" />
+              <stop offset="22%" stop-color="oklch(0.86 0.13 72)" />
+              <stop offset="55%" stop-color="#ff9900" />
+              <stop offset="85%" stop-color="oklch(0.6 0.17 50)" />
+              <stop offset="100%" stop-color="oklch(0.48 0.15 42)" />
+            </radialGradient>
+            <filter id="fact-lava-goo" filterUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600" color-interpolation-filters="sRGB">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur" />
+              <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo" />
+            </filter>
+          </defs>
+          <g class="lava-float">
+            <g filter="url(#fact-lava-goo)" fill="url(#fact-lava-grad)">
+              <g class="lava-body">
+                <path class="lava-path" />
+              </g>
+              <circle class="lava-drop" cx="0" cy="0" r="0" />
+              <circle class="lava-drop" cx="0" cy="0" r="0" />
+              <circle class="lava-drop" cx="0" cy="0" r="0" />
+            </g>
+          </g>
+        </svg>
         <p class="home-fact-text">Weltweit können <strong class="home-fact-number">7 von 10</strong> Kindern in ärmeren Ländern mit 10 Jahren keinen einfachen Text lesen und verstehen.</p>
         <p class="home-fact-source"><a href="https://www.unicef.org/press-releases/70-cent-10-year-olds-learning-poverty-unable-read-and-understand-simple-text" rel="noopener">Quelle: UNICEF / Weltbank</a></p>
       </div>

@@ -973,3 +973,28 @@ html:not(.js) .site-header--overlay .site-nav a { color: #FFFFFF; }
   .home-vision .hero-panel { padding: var(--space-6) var(--space-7); }
 }
 .home-hero-content { width: 100%; }
+
+/* Fakt-Bereich: kleine Lava-Lampe rechts im freien Raum (auf dem Handy klein unten rechts neben der Quelle) */
+.home-fact .container { position: relative; }
+.home-fact-text, .home-fact-source { position: relative; z-index: 1; }
+.lava-fact {
+  position: absolute;
+  bottom: -36px;
+  right: var(--space-3);
+  width: 104px;
+  height: 104px;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 24px oklch(0.77 0.17 65 / 0.4));
+}
+@media (min-width: 900px) {
+  .lava-fact {
+    top: 50%;
+    bottom: auto;
+    right: var(--space-5);
+    width: clamp(200px, 22vw, 300px);
+    height: clamp(200px, 22vw, 300px);
+    transform: translateY(-50%);
+  }
+  .home-fact-text { max-width: min(900px, calc(100% - 300px)); }
+}
