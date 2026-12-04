@@ -322,7 +322,7 @@ html { scroll-behavior: smooth; }
   border-radius: var(--radius-lg);
   padding: var(--space-5) var(--space-4);
 }
-.hero-panel h1 { color: var(--accent); }
+.hero-panel h1, .hero-panel h2 { color: var(--accent); }
 
 /* Lava-Fläche: Ecken runden sich träge und unterschiedlich, die Fläche „atmet“ leicht.
    Der Text bleibt ruhig (nur Hintergrundform bewegt sich, kein Verschieben des Inhalts). */
@@ -354,12 +354,12 @@ html { scroll-behavior: smooth; }
 @media (min-width: 768px) {
   .hero-panel { padding: var(--space-7) var(--space-6); }
 }
-.hero h1 {
+.hero h1, .hero h2 {
   font-size: 32px;
   line-height: 40px;
 }
 @media (min-width: 768px) {
-  .hero h1 { font-size: 40px; line-height: 48px; }
+  .hero h1, .hero h2 { font-size: 40px; line-height: 48px; }
 }
 .hero-statement {
   margin-top: var(--space-4);

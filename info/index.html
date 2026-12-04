@@ -10,12 +10,8 @@
   <script>
     document.documentElement.classList.add("js");
     try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}
-    // Alte Sprungmarken von /info/ führen zu ihren neuen Plätzen auf /stiftung/
-    (function(){var m={"#foerderrichtlinien":1,"#prinzipien-titel":1,"#ausschluss-titel":1,"#projekte-titel":1};
-      function go(){if(m[location.hash])location.replace("/stiftung/"+location.hash);}
-      go();addEventListener("hashchange",go);})();
   </script>
-  <link rel="stylesheet" href="/assets/styles.css?v=22">
+  <link rel="stylesheet" href="/assets/styles.css?v=23">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
@@ -31,10 +27,10 @@
     <div class="container">
       <nav class="site-nav" id="hauptmenue" aria-label="Hauptnavigation">
         <ul>
-          <li><a href="/info/" aria-current="page">Startseite</a></li>
-          <li><a href="/stiftung/#foerderrichtlinien">Förderrichtlinien</a></li>
-          <li><a href="/stiftung/#projekte">Projekte</a></li>
-          <li><a href="/stiftung/#ueber-uns">Über uns</a></li>
+          <li><a href="#top">Start</a></li>
+          <li><a href="#foerderrichtlinien">Förderrichtlinien</a></li>
+          <li><a href="#projekte">Projekte</a></li>
+          <li><a href="#ueber-uns">Über uns</a></li>
           <li><a href="/druckversion/">Druckversion</a></li>
         </ul>
       </nav>
@@ -59,7 +55,7 @@
       <div class="home-hero-content container">
         <img class="home-hero-logo" src="/assets/logo/bedford-stiftung-logo-weiss.svg" alt="" width="240" height="89">
         <h1 id="home-titel">Bedford Stiftung – fördern, was Kinder stark und das Alter würdevoll macht.</h1>
-        <a class="button" href="#projekte">Unsere Projekte</a>
+        <a class="button" href="#einsatz">Unsere Projekte</a>
       </div>
     </section>
 
@@ -89,10 +85,10 @@
     </section>
 
     <!-- 5. DREI PROJEKTKACHELN (Sprungziel des Hero-Buttons) -->
-    <section class="section home-areas" id="projekte" aria-labelledby="bereiche-titel">
+    <section class="section home-areas" id="einsatz" aria-labelledby="einsatz-titel">
       <div class="container">
         <div class="section-head">
-          <h2 id="bereiche-titel">Wofür wir uns einsetzen</h2>
+          <h2 id="einsatz-titel">Wofür wir uns einsetzen</h2>
         </div>
         <ul class="home-cards">
           <li class="home-card">
@@ -100,7 +96,7 @@
             <div class="home-card-body">
               <h3>Kinder weltweit</h3>
               <p>Bildung und ein guter Start ins Leben: Wir fördern Kinder- und Jugendhilfe sowie Berufsbildung – von Schulen in Ghana bis zum Kinderschutz in Mosambik.</p>
-              <a class="home-card-link" href="/stiftung/#projekte">Zu den Projekten</a>
+              <a class="home-card-link" href="#projekte">Zu den Projekten</a>
             </div>
           </li>
           <li class="home-card">
@@ -108,7 +104,7 @@
             <div class="home-card-body">
               <h3>Ältere Menschen</h3>
               <p>Altenhilfe gegen Einsamkeit und Altersarmut: Begegnung und Begleitung im Alltag – etwa mit der Stadtteil-Rikscha in Osnabrück.</p>
-              <a class="home-card-link" href="/stiftung/#projekte">Zu den Projekten</a>
+              <a class="home-card-link" href="#projekte">Zu den Projekten</a>
             </div>
           </li>
           <li class="home-card">
@@ -116,21 +112,403 @@
             <div class="home-card-body">
               <h3>Region Osnabrück</h3>
               <p>Hilfe für Menschen in Not direkt vor Ort – von den Wärmestuben bis zum Autonomen Frauenhaus Osnabrück.</p>
-              <a class="home-card-link" href="/stiftung/#projekte">Zu den Projekten</a>
+              <a class="home-card-link" href="#projekte">Zu den Projekten</a>
             </div>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 6. ABSCHLUSS -->
-    <section class="section home-about" id="ueber-uns" aria-labelledby="home-ueber-titel">
+    <!-- 6. BISHERIGE INFO-INHALTE: Zweck, Förderbereiche, Förderrichtlinien, Über uns, Projekte -->
+    <section class="hero" aria-labelledby="zweck-titel">
       <div class="container">
-        <h2 id="home-ueber-titel">Über die Stiftung</h2>
-        <p class="lead">Die Bedford Stiftung wurde 2021 als gemeinnützige Treuhandstiftung mit Sitz in Osnabrück gegründet. Stifter sind die Geschwister Gabriele und Bernhard Mutsaers.</p>
-        <p class="home-about-link"><a href="/stiftung/#ueber-uns">Mehr über die Stiftung</a></p>
+        <div class="hero-panel">
+          <h2 id="zweck-titel">Wofür wir da sind</h2>
+          <p class="hero-statement">Wir helfen Kindern und Jugendlichen beim Start ins Leben — und Menschen, die durch Alter, Krankheit oder Not auf Hilfe angewiesen sind, zu einem würdevollen Leben.</p>
+          <p class="hero-note small muted">Der Stiftungszweck in einfachen Worten — maßgeblich bleibt der Satzungstext (Ziffer 2.1).</p>
+        </div>
       </div>
     </section>
+
+    <section class="section" aria-labelledby="bereiche-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="bereiche-titel">Unsere vier Förderbereiche</h2>
+        </div>
+        <ul class="tiles">
+          <li class="tile">
+            <span class="icon-circle"><img src="/assets/icons/berufsbildung.png" alt="" width="28" height="28"></span>
+            <h3>Berufsbildung</h3>
+            <p>Junge Menschen auf dem Weg in ein selbstbestimmtes Berufsleben unterstützen.</p>
+          </li>
+          <li class="tile">
+            <span class="icon-circle"><img src="/assets/icons/kinder.png" alt="" width="28" height="28"></span>
+            <h3>Kinder- &amp; Jugendhilfe</h3>
+            <p>Kindern und Jugendlichen einen guten Start ins Leben ermöglichen.</p>
+          </li>
+          <li class="tile">
+            <span class="icon-circle"><img src="/assets/icons/altenhilfe.png" alt="" width="28" height="28"></span>
+            <h3>Altenhilfe</h3>
+            <p>Ältere Menschen unterstützen — insbesondere bei Alterseinsamkeit und Altersarmut.</p>
+          </li>
+          <li class="tile">
+            <span class="icon-circle"><img src="/assets/icons/menschen-in-not.png" alt="" width="28" height="28"></span>
+            <h3>Menschen in Not</h3>
+            <p>Selbstlose Hilfe für Menschen, die durch körperliche, geistige oder seelische Einschränkung auf Unterstützung angewiesen sind.</p>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <section class="section anchor" id="foerderrichtlinien" aria-labelledby="foerderrichtlinien-titel">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Stand: 31.10.2026</p>
+        <h2 id="foerderrichtlinien-titel" class="section-title">Förderrichtlinien</h2>
+      </div>
+      <blockquote class="quote">
+        <p>Unsere Mutter und Oma Ruth besuchte alte Menschen, auch wenn sie selbst schon alt war — das ist unser Vorbild.</p>
+      </blockquote>
+    </div>
+    </section>
+
+    <section class="section section-cont" aria-labelledby="prinzipien-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="prinzipien-titel" class="subhead">Unsere Prinzipien</h2>
+        </div>
+        <ol class="cards">
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">01</span>
+              <span class="icon-circle sm"><img src="/assets/icons/wirkung.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Wirkung &amp; Verantwortung</h3>
+            <p>Förderung nur bei messbarer, dauerhafter Verbesserung der Zielgruppe. Jährliche Reports Pflicht; bei eigenorganisierten Projekten genügt interne Dokumentation.</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">02</span>
+              <span class="icon-circle sm"><img src="/assets/icons/nachhaltigkeit.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Nachhaltigkeit</h3>
+            <p>Mehrdimensional: Wirtschaft, Gesundheit, soziale Einbindung, Bildung, Selbstwirksamkeit, Würde — eine Dimension kann allein tragen.</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">03</span>
+              <span class="icon-circle sm"><img src="/assets/icons/projektstruktur.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Projektstruktur</h3>
+            <p>Präferenz für wenige große, langfristige Projekte statt vieler kleiner Aktivitäten. Ausnahme: persönliche Begleitung bei Alterseinsamkeit — hier zählt Nähe.</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">04</span>
+              <span class="icon-circle sm"><img src="/assets/icons/kontext.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Kontextsensibilität</h3>
+            <p>Jedes Projekt wird im politischen, wirtschaftlichen und gesellschaftlichen Landeskontext bewertet; Instabilität ist kalkulierbares Risiko.</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">05</span>
+              <span class="icon-circle sm"><img src="/assets/icons/exit.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Exit &amp; Übergabe</h3>
+            <p>Jedes Projekt braucht vor Start eine geplante Übergabe — an Staat, Partner, Dorfgemeinde oder NGO. Ausnahme: dauerhafte Begleitangebote gegen Alterseinsamkeit.</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">06</span>
+              <span class="icon-circle sm"><img src="/assets/icons/zusammenarbeit.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Zusammenarbeit</h3>
+            <p>Außerhalb Deutschlands bevorzugt mit lokaler Partnerorganisation; in Deutschland auch eigenständige Umsetzung möglich.</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">07</span>
+              <span class="icon-circle sm"><img src="/assets/icons/mittelverteilung.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Mittelverteilung</h3>
+            <p>Richtwert 70 % Kinder / 30 % ältere Menschen; jährlicher Ausgleich möglich. Genaue Aufteilung noch abzustimmen.</p>
+            <span class="badge">Vorläufig — noch abzustimmen</span>
+          </li>
+        </ol>
+
+        <div class="stat">
+          <div class="stat-head">
+            <svg class="lava lava-mini" viewBox="-260 -260 520 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <radialGradient id="mini-lava-grad" cx="38%" cy="32%" r="75%" fx="30%" fy="24%">
+                  <stop offset="0%" stop-color="oklch(0.95 0.06 80)" />
+                  <stop offset="22%" stop-color="oklch(0.86 0.13 72)" />
+                  <stop offset="55%" stop-color="#ff9900" />
+                  <stop offset="85%" stop-color="oklch(0.6 0.17 50)" />
+                  <stop offset="100%" stop-color="oklch(0.48 0.15 42)" />
+                </radialGradient>
+                <filter id="mini-lava-goo" filterUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600" color-interpolation-filters="sRGB">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur" />
+                  <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo" />
+                </filter>
+              </defs>
+              <g class="lava-float">
+                <g filter="url(#mini-lava-goo)" fill="url(#mini-lava-grad)">
+                  <g class="lava-body">
+                    <path class="lava-path" />
+                  </g>
+                  <circle class="lava-drop" cx="0" cy="0" r="0" />
+                  <circle class="lava-drop" cx="0" cy="0" r="0" />
+                  <circle class="lava-drop" cx="0" cy="0" r="0" />
+                </g>
+              </g>
+            </svg>
+            <h3 class="stat-title">Nachhaltig fördern. Langfristig helfen.</h3>
+          </div>
+          <p class="stat-text">Die Bedford Stiftung unterstützt jedes Jahr ausgewählte gemeinnützige Projekte mit finanziellen Mitteln.</p>
+          <p class="stat-note">Die Förderung erfolgt gezielt, bedarfsorientiert und im Rahmen der verfügbaren Mittel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cont" aria-labelledby="ausschluss-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="ausschluss-titel" class="subhead">Ausschlusskriterien</h2>
+          <p class="muted">Nicht, weil diese Themen unwichtig sind, sondern um den Förderfokus zu halten.</p>
+        </div>
+        <ol class="cards" start="8">
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">08</span>
+              <span class="icon-circle sm"><img src="/assets/icons/nothilfe.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Akute Nothilfe</h3>
+            <p>Katastrophen- und Nothilfe wird nicht gefördert — der Fokus liegt auf langfristig angelegten, strukturellen Projekten mit Übergabeperspektive.</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">09</span>
+              <span class="icon-circle sm"><img src="/assets/icons/staat.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Staatliche Kooperation</h3>
+            <p>Keine direkte Ko-Finanzierung oder operative Partnerschaft mit staatlichen Stellen während der Projektlaufzeit. Eine spätere Übergabe an den Staat als Exit-Option (Prinzip 05) bleibt davon unberührt.</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">10</span>
+              <span class="icon-circle sm"><img src="/assets/icons/politik.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Politische Motive</h3>
+            <p>Kein Engagement in Projekten mit parteipolitischer Zielsetzung, Wahlkampfbezug oder aktivem Lobbying/Advocacy gegenüber Regierungen.</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">11</span>
+              <span class="icon-circle sm"><img src="/assets/icons/mitnahme.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Mitnahmeeffekt</h3>
+            <p>Keine Förderung von Projekten, die auch ohne die Stiftung ausreichend finanziert wären — der Beitrag muss einen echten Unterschied machen.</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">12</span>
+              <span class="icon-circle sm"><img src="/assets/icons/transparenz.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Intransparente Partner</h3>
+            <p>Förderung nur bei nachvollziehbarer Mittelverwendung und verlässlicher Berichterstattung der Partnerorganisation.</p>
+          </li>
+          <li class="card">
+            <div class="card-top">
+              <span class="card-number" aria-hidden="true">13</span>
+              <span class="icon-circle sm"><img src="/assets/icons/frauen.png" alt="" width="20" height="20"></span>
+            </div>
+            <h3>Strukturelle Benachteiligung von Frauen</h3>
+            <p>Keine Förderung in Ländern/Kontexten, in denen Frauen rechtlich oder gesellschaftlich an gleichberechtigter Teilhabe gehindert werden — unabhängig von der Ursache. Orientierung: Gender Inequality Index (UNDP).</p>
+          </li>
+        </ol>
+
+        <p class="stand small muted">Stand: 31.10.2026</p>
+      </div>
+    </section>
+
+    <section class="section anchor" id="ueber-uns" aria-labelledby="ueber-uns-titel">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Über uns</p>
+        <h2 id="ueber-uns-titel" class="section-title">Über die Bedford Stiftung</h2>
+      </div>
+      <div class="prose">
+        <p>Die Bedford Stiftung wurde 2021 als gemeinnützige Treuhandstiftung mit Sitz in Osnabrück gegründet. Stifter sind die beiden Gesellschafter der Wurst- und Schinkenmanufaktur Bedford, Geschwister Gabriele und Bernhard Mutsaers.</p>
+        <p>Die Verwaltung erfolgt treuhänderisch durch die Realum.cloud GmbH, vertreten durch Geschäftsführer Bernhard Mutsaers. Der Sitz der Stiftung ist am Heger Tor Wall 26, 49078 Osnabrück.</p>
+        <p>Die Stiftung unterstützt Kinder und Jugendliche in besonders schwierigen Lebenslagen sowie ältere Menschen, die unter Einsamkeit oder Bedürftigkeit leiden. Ziel ist es, diesen Menschen durch Bildung, Fürsorge und konkrete Hilfe ein würdevolles Leben zu ermöglichen.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Gegründet</dt><dd>2021</dd></div>
+        <div><dt>Rechtsform</dt><dd>Gemeinnützige Treuhandstiftung</dd></div>
+        <div><dt>Sitz</dt><dd>Osnabrück</dd></div>
+      </dl>
+    </div>
+    </section>
+
+    <section class="section section-cont anchor" id="projekte" aria-labelledby="projekte-titel">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="projekte-titel" class="subhead">Geförderte und geplante Projekte</h2>
+        </div>
+        <ol class="project-list">
+          <li>
+            <span class="project-number" aria-hidden="true">01</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-01.jpg" alt="Lachende Mädchen melden sich im Unterricht" width="72" height="72" loading="lazy">
+            <span class="project-name">Projekt Tadschikistan 2023-2028</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">02</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-02.jpg" alt="Drei Kinder in orangefarbenen T-Shirts mit Schultaschen" width="72" height="72" loading="lazy">
+            <span class="project-name">Westf. Friedenshilfe für Kinder</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">03</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-03.jpg" alt="Frau bei der Handarbeit" width="72" height="72" loading="lazy">
+            <span class="project-name">Projekt Peru 2020-2024</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">04</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-04.jpg" alt="Ältere Frau und Kind im Gespräch" width="72" height="72" loading="lazy">
+            <span class="project-name">Projekt Philippinen 2022-2025</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">05</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-05.jpg" alt="Illustration aus einem Kinderbuch: Junge vor einer Märchenstadt" width="72" height="72" loading="lazy">
+            <span class="project-name">Kinder schreiben Kinderbücher für Kinder</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">06</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-06.jpg" alt="Pfarrer und drei Ordensschwestern vor dem Eingang der Wärmestube" width="72" height="72" loading="lazy">
+            <span class="project-name">Wärmestuben Osnabrück</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">07</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-07.jpg" alt="Wandbild mit dem Logo von fair equity" width="72" height="72" loading="lazy">
+            <span class="project-name">fair equity gGmbH</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">08</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-08.jpg" alt="Historischer Tabakladen im Museumsstübchen" width="72" height="72" loading="lazy">
+            <span class="project-name">Seniorentreff Museumsstübchen</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">09</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-09.jpg" alt="Lutherhaus in Dissen" width="72" height="72" loading="lazy">
+            <span class="project-name">Generationennetzwerk</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">10</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-10.jpg" alt="Lachende Jugendliche bei einer Veranstaltung" width="72" height="72" loading="lazy">
+            <span class="project-name">Familienlotsen</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">11</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-11.jpg" alt="Plakat „Ballsport in den Osterferien“" width="72" height="72" loading="lazy">
+            <span class="project-name">FairPlay Sommer 2025</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">12</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-12.jpg" alt="Helfer stützen einen älteren Mann an einem mobilen Gesundheitsmobil" width="72" height="72" loading="lazy">
+            <span class="project-name">Humanitären Hilfe in Kolumbien/Venezuela</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">13</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-13.jpg" alt="Rikscha-Fahrt mit zwei Seniorinnen" width="72" height="72" loading="lazy">
+            <span class="project-name">Rischka für alte Menschen in Osnabrück</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">14</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-14.jpg" alt="Plakat des Autonomen Frauenhauses Osnabrück mit dem Hilfetelefon" width="72" height="72" loading="lazy">
+            <span class="project-name">Autonomes Frauenhaus Osnabrück</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">15</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-15.jpg" alt="Titel der Broschüre „Welt des Vergessens – Demenz-Ratgeber“" width="72" height="72" loading="lazy">
+            <span class="project-name">Alzheimer neue Broschüre</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">16</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-16.jpg" alt="Renovierte Gebäude der Baobab School in Ghana" width="72" height="72" loading="lazy">
+            <span class="project-name">Baobab School Renovierung Ghana</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">17</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-17.jpg" alt="Frau vor einer Rundhütte in Nordghana" width="72" height="72" loading="lazy">
+            <span class="project-name">Ideas Ghana, Stärkung älterer Landwirte</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">18</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-18.jpg" alt="Lachende Jugendliche bei einer Veranstaltung" width="72" height="72" loading="lazy">
+            <span class="project-name">Familienlotsen 2025</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">19</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-19.jpg" alt="Lutherhaus in Dissen" width="72" height="72" loading="lazy">
+            <span class="project-name">Generationennetzwerk 2025</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">20</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-20.jpg" alt="Historischer Tabakladen im Museumsstübchen" width="72" height="72" loading="lazy">
+            <span class="project-name">Seniorentreff Museumsstübchen 2025</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">21</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-21.jpg" alt="Kinder in Mosambik hören aufmerksam zu" width="72" height="72" loading="lazy">
+            <span class="project-name">tdh Mosambik</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">22</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-22.jpg" alt="Schulkinder in Johannesburg beim gemeinsamen Essen" width="72" height="72" loading="lazy">
+            <span class="project-name">tdh Johannisburg</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">23</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-23.jpg" alt="Lutherhaus in Dissen" width="72" height="72" loading="lazy">
+            <span class="project-name">Generationennetzwerk 2026</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">24</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-24.jpg" alt="Historischer Tabakladen im Museumsstübchen" width="72" height="72" loading="lazy">
+            <span class="project-name">Seniorentreff Museumsstübchen 2026</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">25</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-25.jpg" alt="Lachende Jugendliche bei einer Veranstaltung" width="72" height="72" loading="lazy">
+            <span class="project-name">Familienlotsen 2026</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">26</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-26.jpg" alt="Rikscha-Fahrt mit zwei Seniorinnen" width="72" height="72" loading="lazy">
+            <span class="project-name">Rischka für alte Menschen in Osnabrück</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">27</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-27.jpg" alt="Drei Menschen, in der Mitte eine ältere Frau" width="72" height="72" loading="lazy">
+            <span class="project-name">Moldau oder Malawi</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">28</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-28.jpg" alt="Gruppe vor einem selbst gebauten Lehmofen in Tansania" width="72" height="72" loading="lazy">
+            <span class="project-name">Öfen in Tansania</span>
+          </li>
+          <li>
+            <span class="project-number" aria-hidden="true">29</span>
+            <img class="project-thumb" src="/assets/projekte/projekt-29.jpg" alt="Frau vor einer Rundhütte in Nordghana" width="72" height="72" loading="lazy">
+            <span class="project-name">Bauern in Nordghana</span>
+          </li>
+        </ol>
+        <p class="download-note"><a href="/druckversion/">Die Bedford Stiftung auf einen Blick — Druckversion ansehen und herunterladen</a> <span class="muted">(2 Seiten)</span></p>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -149,6 +527,7 @@
       </ul>
     </div>
   </footer>
+  <script src="/assets/lava.js?v=3"></script>
   <script src="/assets/theme.js?v=1"></script>
   <script src="/assets/menu.js?v=1"></script>
 </body>
