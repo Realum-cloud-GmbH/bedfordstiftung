@@ -2,7 +2,7 @@
 """
 Stiftungsprofil (2 Seiten A4) aus den Inhalten der Website erzeugen.
 
-Liest alle Texte aus info/index.html (keine eigenen Inhalte), baut daraus
+Liest alle Texte aus stiftung/index.html (keine eigenen Inhalte), baut daraus
 druck/stiftungsprofil.html und lässt Chrome daraus das PDF drucken:
     downloads/Bedford-Stiftung-auf-einen-Blick.pdf
 
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "info" / "index.html"
+SRC = ROOT / "stiftung" / "index.html"
 OUT_HTML = ROOT / "druck" / "stiftungsprofil.html"
 OUT_PDF = ROOT / "downloads" / "Bedford-Stiftung-auf-einen-Blick.pdf"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -29,7 +29,7 @@ src = SRC.read_text(encoding="utf-8")
 def one(pattern, text=src):
     m = re.search(pattern, text, re.S)
     if not m:
-        sys.exit(f"Nicht gefunden in info/index.html: {pattern}")
+        sys.exit(f"Nicht gefunden in stiftung/index.html: {pattern}")
     return m.group(1).strip()
 
 
