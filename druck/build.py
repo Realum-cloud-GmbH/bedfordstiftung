@@ -39,7 +39,7 @@ def clean(fragment):
 
 
 # ---------- Inhalte aus der Website ----------
-statement = clean(one(r'<p class="hero-statement">(.*?)</p>'))
+statement = clean(one(r'<p class="hero-statement[^"]*">(.*?)</p>'))
 statement_note = clean(one(r'<p class="hero-note[^"]*">(.*?)</p>'))
 
 tiles = []
