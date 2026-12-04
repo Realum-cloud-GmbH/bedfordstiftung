@@ -154,7 +154,7 @@ img { display: block; max-width: 100%; }
 .skip-link:focus { top: var(--space-2); }
 
 /* ---------- Kopfzeile ---------- */
-/* Mitlaufende Kopfzeile — auf dem Handy Logo + Knopf oben, Menü darunter */
+/* Mitlaufende Kopfzeile — Logo links, Hell/Dunkel-Knopf und Burgermenü rechts */
 .site-header {
   position: sticky;
   top: 0;
@@ -199,34 +199,8 @@ img { display: block; max-width: 100%; }
 :root[data-theme="dark"] .logo-light { display: none; }
 :root[data-theme="dark"] .logo-dark { display: block; }
 
-.site-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.site-nav a {
-  display: inline-block;
-  padding: var(--space-2) 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 15px;
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-}
-@media (min-width: 768px) {
-  .site-nav ul { gap: var(--space-1) var(--space-4); }
-  .site-nav a { font-size: 16px; }
-}
-.site-nav a:hover { border-bottom-color: var(--border-subtle); }
-.site-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
-
-/* Hell/Dunkel-Knopf: Handy rechts neben dem Logo (Menü in zweiter Zeile), Desktop rechts neben dem Menü */
-.theme-toggle {
-  order: 2;
-  margin-left: auto;
+/* Hell/Dunkel-Knopf und Burgermenü-Knopf: rechts in der Kopfzeile */
+.theme-toggle, .menu-toggle {
   display: grid;
   place-items: center;
   width: 40px;
@@ -238,7 +212,8 @@ img { display: block; max-width: 100%; }
   color: var(--text-primary);
   cursor: pointer;
 }
-.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle { margin-left: auto; }
+.theme-toggle:hover, .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { border-color: var(--accent); }
 .theme-toggle svg { width: 20px; height: 20px; }
 .theme-toggle .icon-sun { display: none; }
 @media (prefers-color-scheme: dark) {
@@ -247,11 +222,63 @@ img { display: block; max-width: 100%; }
 }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-.site-nav { order: 3; flex-basis: 100%; }
-@media (min-width: 768px) {
-  .site-nav { order: 2; flex-basis: auto; margin-left: auto; }
-  .theme-toggle { order: 3; margin-left: 0; }
+
+/* Burger: drei Striche, offen wird daraus ein X */
+.menu-toggle span {
+  grid-area: 1 / 1;
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform .2s ease, opacity .2s ease;
 }
+.menu-toggle span:nth-child(1) { transform: translateY(-6px); }
+.menu-toggle span:nth-child(3) { transform: translateY(6px); }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: rotate(-45deg); }
+
+/* Ausklappmenü unter der Kopfzeile, rechtsbündig */
+.site-header .container { position: relative; flex-wrap: nowrap; }
+.site-nav {
+  display: none;
+  position: absolute;
+  top: calc(100% + 1px);
+  right: var(--space-3);
+  min-width: 240px;
+  padding: var(--space-2);
+  background: var(--surface-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+@media (min-width: 768px) {
+  .site-nav { right: var(--space-5); }
+}
+.site-nav.is-open { display: block; }
+.site-nav ul { margin: 0; padding: 0; list-style: none; }
+.site-nav a {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+}
+.site-nav a:hover { background: var(--surface-card); }
+.site-nav a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span { transition: none; }
+}
+
+/* Ohne JavaScript: Menüpunkte wie früher ausgeschrieben, kein Burger */
+html:not(.js) .menu-toggle { display: none; }
+html:not(.js) .site-nav { display: block; position: static; min-width: 0; padding: 0; border: 0; box-shadow: none; background: none; }
+html:not(.js) .site-nav ul { display: flex; gap: var(--space-3); }
+html:not(.js) .site-header .container { flex-wrap: wrap; }
 
 /* ---------- Abschnitte ---------- */
 main { display: block; }
@@ -268,10 +295,7 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
 }
 /* Sprungziel bleibt unter der mitlaufenden Kopfzeile sichtbar */
-.anchor { scroll-margin-top: 88px; padding-bottom: 0; }
-@media (min-width: 768px) {
-  .anchor { scroll-margin-top: 56px; }
-}
+.anchor { scroll-margin-top: 56px; padding-bottom: 0; }
 .section + .section-cont { border-top: 0; padding-top: var(--space-6); }
 .section-title { font-size: 32px; line-height: 40px; margin-top: var(--space-2); }
 @media (min-width: 768px) {
