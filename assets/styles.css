@@ -998,3 +998,11 @@ html:not(.js) .site-header--overlay .site-nav a { color: #FFFFFF; }
   }
   .home-fact-text { max-width: min(900px, calc(100% - 300px)); }
 }
+
+/* Startseite: weißes Logo oben links etwas kleiner (−20 %) und mit mehr Abstand zum Rand */
+.site-header--overlay .logo-link { margin: var(--space-2) 0 0 var(--space-2); }
+.site-header--overlay .logo-link img { width: 96px; }
+@media (min-width: 768px) {
+  .site-header--overlay .logo-link { margin: var(--space-3) 0 0 var(--space-3); }
+  .site-header--overlay .logo-link img { width: 115px; }
+}
