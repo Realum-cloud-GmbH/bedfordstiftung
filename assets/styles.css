@@ -958,3 +958,18 @@ html:not(.js) .site-header--overlay .site-nav a { color: #FFFFFF; }
 .home-about .lead { margin-top: var(--space-3); }
 .home-about-link { margin-top: var(--space-3); }
 .home-about-link a { font-family: var(--font-display); font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
+/* Startseite: Leitsatz-Block (Hero) und Vision-Kasten gleich breit, zentriert, gleicher Innenabstand */
+.home-hero-panel,
+.home-vision .hero-panel {
+  width: 100%;
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--space-5) var(--space-4);
+}
+@media (min-width: 768px) {
+  .home-hero-panel,
+  .home-vision .hero-panel { padding: var(--space-6) var(--space-7); }
+}
+.home-hero-content { width: 100%; }
