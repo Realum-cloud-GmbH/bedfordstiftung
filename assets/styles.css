@@ -30,7 +30,7 @@
 
   --surface-page: #FFFFFF;
   --surface-card: #E6E6E6;
-  --surface-inverse: #404040;
+  --surface-inverse: #241A12; /* einheitlicher Dunkelton für alle dunklen Flächen (wie Fakt-Bereich) */
   --text-primary: #404040;
   --text-secondary: #737373;
   --text-on-inverse: #FFFFFF;
@@ -63,7 +63,7 @@
     color-scheme: dark;
     --surface-page: #1C1C1C;
     --surface-card: #2E2E2E;
-    --surface-inverse: #000000;
+    --surface-inverse: #241A12;
     --text-primary: #F2F2F2;
     --text-secondary: #B5B5B5;
     --border-subtle: #3D3D3D;
@@ -73,7 +73,7 @@
   color-scheme: dark;
   --surface-page: #1C1C1C;
   --surface-card: #2E2E2E;
-  --surface-inverse: #000000;
+  --surface-inverse: #241A12;
   --text-primary: #F2F2F2;
   --text-secondary: #B5B5B5;
   --border-subtle: #3D3D3D;
@@ -767,7 +767,7 @@ html { scroll-behavior: smooth; }
 /* =========================================================
    Startseite (/info/): Hero, Vision, Fakt, Wirkung, Kacheln, Über
    ========================================================= */
-:root { --surface-lava: #241A12; } /* Lava-Dunkelton der Einstiegsseite */
+:root { --surface-lava: var(--surface-inverse); } /* Lava-Dunkelton = einheitlicher Dunkelton */
 
 /* Kopfzeile liegt über dem Hero (nicht mitlaufend), helle Knöpfe auf dem Foto */
 .site-header--overlay {

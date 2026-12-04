@@ -142,7 +142,7 @@ page = f'''<!doctype html>
   .masthead img {{ width: 62mm; height: auto; }}
   .doc-title {{ margin-top: 3mm; font: 600 8pt/1 "Source Sans 3", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }}
 
-  .purpose {{ margin-top: 5mm; background: #404040; color: #fff; border-radius: 6mm; padding: 5mm 8mm; }}
+  .purpose {{ margin-top: 5mm; background: #241A12; color: #fff; border-radius: 6mm; padding: 5mm 8mm; }}
   .purpose h1 {{ color: var(--accent); font-size: 17pt; line-height: 1.2; }}
   .purpose .statement {{ margin-top: 2.5mm; font-size: 11.5pt; line-height: 1.45; }}
   .purpose .note {{ margin-top: 2.5mm; font-size: 7.5pt; color: #B5B5B5; }}
@@ -157,7 +157,7 @@ page = f'''<!doctype html>
   .about {{ display: grid; grid-template-columns: 1fr 44mm; gap: 6mm; align-items: start; }}
   .about p + p {{ margin-top: 1.6mm; }}
   .facts {{ margin: 0; display: grid; gap: 2mm; }}
-  .facts div {{ background: #404040; color: #fff; border-radius: 3mm; padding: 2mm 3mm; }}
+  .facts div {{ background: #241A12; color: #fff; border-radius: 3mm; padding: 2mm 3mm; }}
   .facts dt {{ font-size: 7.5pt; color: #B5B5B5; }}
   .facts dd {{ margin: 0; font-weight: 600; font-size: 9pt; }}
 
@@ -174,7 +174,7 @@ page = f'''<!doctype html>
   .badge {{ display: inline-block; margin-left: 1.5mm; padding: 0.2mm 1.2mm; border: 0.2mm solid var(--muted); border-radius: 1mm; font: 600 6.5pt/1.4 "Source Sans 3", sans-serif; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }}
   .lead {{ margin: -1mm 0 3mm; color: var(--muted); font-size: 8.5pt; }}
 
-  .band {{ margin-top: 5mm; background: #404040; color: #fff; border-radius: 4mm; padding: 4mm 6mm; }}
+  .band {{ margin-top: 5mm; background: #241A12; color: #fff; border-radius: 4mm; padding: 4mm 6mm; }}
   .band h2 {{ color: var(--accent); margin-bottom: 1.2mm; font-size: 12pt; }}
   .band .note {{ margin-top: 1mm; color: #B5B5B5; font-size: 8.5pt; }}
 
